@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- The README banner (docs/banner.png). Rendered by scripts/banner.mjs at
+     860x300 CSS px, 2x. The app's light colours; the beers on the shelf are made up. -->
+<html lang="en">
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Bitter; src: url('../src/lib/fonts/bitter.woff2'); font-weight: 100 900;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 860px; height: 300px; font-family: Bitter, Georgia, sans-serif; color: #17211c; }
+  .banner {
+    width: 860px; height: 300px; border-radius: 24px; overflow: hidden;
+    background: #dde4df;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 48px 0 48px;
+  }
+  .brand { display: flex; flex-direction: column; gap: 20px; }
+  .name { display: flex; align-items: center; gap: 18px; }
+  .name img { width: 96px; height: 96px; }
+  .name h1 { font-size: 46px; font-weight: 800; white-space: nowrap; }
+  .tag { font-size: 21px; line-height: 1.45; color: #4b5a52; }
+  .tag b { color: #17211c; }
+  .shelf { position: relative; width: 296px; }
+  .shelf svg { display: block; width: 296px; }
+  .plank { height: 22px; background: #8b5a34; border-top: 6px solid #5f3b20; }
+  .note { display: flex; gap: 10px; margin-top: 14px; font: 700 15px Bitter; }
+  .note span { padding: 5px 12px; border-radius: 16px; }
+</style>
+<div class="banner">
+  <div class="brand">
+    <div class="name">
+      <img src="../static/favicon.svg" alt="" />
+      <h1>Cellar Dweller</h1>
+    </div>
+    <p class="tag"><b>Knows the beer in your cellar.</b><br />What to drink next, and which bottle<br />is worth a look before you open it.</p>
+  </div>
+  <div class="shelf">
+    <svg viewBox="0 0 272 114"><g transform="translate(0 0)"><path fill="#c9962f" d="M23.500 26h13l1.500 7H22Z"/><path fill="#4a2d14" d="M25 32h10v13c0 9 9 11 9 23v40q0 6-6 6H22q-6 0-6-6V68c0-12 9-14 9-23Z"/><path fill="#e2762e" d="M16 74h28v25H16Z"/><path fill="none" stroke="#2c1504" stroke-width="2.4" stroke-linecap="round" d="M22 81h16M25 87h10M27 93h6"/></g><g transform="translate(52 0)"><path fill="#c9962f" d="M23.500 26h13l1.500 7H22Z"/><path fill="#4a2d14" d="M25 32h10v13c0 9 9 11 9 23v40q0 6-6 6H22q-6 0-6-6V68c0-12 9-14 9-23Z"/><path fill="#f3dc9a" d="M16 74h28v25H16Z"/><path fill="none" stroke="#4a3208" stroke-width="2.4" stroke-linecap="round" d="M22 81h16M25 87h10M27 93h6"/></g><g transform="translate(104 0)"><path fill="#c9962f" d="M23.500 26h13l1.500 7H22Z"/><path fill="#4a2d14" d="M25 32h10v13c0 9 9 11 9 23v40q0 6-6 6H22q-6 0-6-6V68c0-12 9-14 9-23Z"/><path fill="#7c2f2b" d="M16 74h28v25H16Z"/><path fill="none" stroke="#f6dcb4" stroke-width="2.4" stroke-linecap="round" d="M22 81h16M25 87h10M27 93h6"/></g><g transform="translate(158 0)"><path fill="#c79a68" d="M25 9q0-5 5-5t5 5l-1 9h-8Z"/><path fill="#4a2d14" d="M25 16h10v14c0 13 12 18 12 34v44q0 6-6 6H19q-6 0-6-6V64c0-16 12-21 12-34Z"/><path fill="#c9962f" d="M24.500 17h11v12h-11Z"/><path fill="#c23a4a" d="M13 72h34v28H13Z"/><path fill="none" stroke="#ffe9dc" stroke-width="2.4" stroke-linecap="round" d="M22 81h16M25 87h10M27 93h6"/></g><g transform="translate(212 0)"><path fill="#c79a68" d="M25 9q0-5 5-5t5 5l-1 9h-8Z"/><path fill="#4a2d14" d="M25 16h10v14c0 13 12 18 12 34v44q0 6-6 6H19q-6 0-6-6V64c0-16 12-21 12-34Z"/><path fill="#c9962f" d="M24.500 17h11v12h-11Z"/><path fill="#e9c94e" d="M13 72h34v28H13Z"/><path fill="none" stroke="#3a2c07" stroke-width="2.4" stroke-linecap="round" d="M22 81h16M25 87h10M27 93h6"/></g></svg>
+    <div class="plank"></div>
+    <div class="note"><span style="background:#9a2a1c;color:#fff">Drink me now</span><span style="background:#f2b13c">Worth a look</span></div>
+  </div>
+</div>
+</html>

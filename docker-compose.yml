@@ -1,0 +1,32 @@
+# Runs the published image on any Docker host: `docker compose up -d`, then
+# open http://localhost:8188. To open it from your phone, set ORIGIN first: put
+# the settings in a file called `.env` next to this one (see .env.example). The
+# other routes are in docs/deploy/.
+services:
+  cellar-dweller:
+    image: ghcr.io/ackervekenbm/cellar-dweller:latest
+    ports:
+      - "8188:3000"
+    environment:
+      # The exact address you type in the browser. Saving is refused at any other.
+      ORIGIN: ${ORIGIN:-http://localhost:8188}
+      TZ: ${TZ:-Europe/Brussels}
+      # Optional: the monthly Telegram message. Both are needed.
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      REMINDER_HOUR: ${REMINDER_HOUR:-9}
+      # Largest upload, for photos. Leave it as it is.
+      BODY_SIZE_LIMIT: 10M
+    volumes:
+      - cellar-dweller-data:/app/data
+    # Stopping can take 15 s while a message is being sent.
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+volumes:
+  cellar-dweller-data:
