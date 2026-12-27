@@ -38,7 +38,7 @@ It runs in one small container on a Raspberry Pi or any other box at home.
 - 🥂 **Drank one.** One tap takes it off the shelf, with a rating and a note if you like, and an **Undo**.
 - 🔗 **Ratings a tap away.** Links to the beer on [Untappd](https://untappd.com) and to auctions on Catawiki.
 - 📨 **One message a month.** A Telegram bot of your own says what wants drinking (optional).
-- 🎨 **Three styles.** Cellar, Brown café or Brewhouse, each in light and dark. Choose one in **Settings**, per device.
+- 🎨 **Three styles.** Cellar, Brown café or Brewhouse, each in light and dark. A new user can pick one on the first screen, and change it later in **Settings**.
 - 🍓 **Runs on a Raspberry Pi.** One small container for `amd64` and `arm64`.
 
 <table>

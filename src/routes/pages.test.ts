@@ -64,6 +64,16 @@ test('drinking, rating and undoing from the home page', async () => {
   expect(get(id)?.count).toBe(3)
 })
 
+test('a new user can pick a style; an empty cellar that was drunk is not new', async () => {
+  const seen = () => (home.load({ cookies: { get: () => 'brewhouse' } } as never) as { welcomeStyle: string | null }).welcomeStyle
+  getDb().exec('DELETE FROM drunk')
+  expect(seen()).toBe('brewhouse')
+  const id = addBottle(getDb(), { ...madeUp, count: 1 })
+  expect(seen()).toBeNull()
+  await home.actions.drink(event({ id: String(id), seen: '1' }))
+  expect(seen()).toBeNull()
+})
+
 test('adding needs a valid form, and gives it back when it is not', async () => {
   const values = { ...toValues(null), name: 'Midnight Mole', count: '2' }
   expect(await add.actions.default(event({ ...values, count: 'two' }))).toMatchObject({
