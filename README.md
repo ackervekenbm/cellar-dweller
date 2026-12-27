@@ -50,6 +50,15 @@ It runs in one small container on a Raspberry Pi or any other box at home.
   </tr>
 </table>
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/style-brown-cafe.png" width="205" alt="The Drink next page on a phone in the Brown café style"><br><sub>Brown café</sub></td>
+    <td align="center"><img src="docs/screenshots/style-brown-cafe-dark.png" width="205" alt="All bottles on a phone in the Brown café style in dark mode"><br><sub>Brown café, dark</sub></td>
+    <td align="center"><img src="docs/screenshots/style-brewhouse.png" width="205" alt="The Drink next page on a phone in the Brewhouse style"><br><sub>Brewhouse</sub></td>
+    <td align="center"><img src="docs/screenshots/style-brewhouse-dark.png" width="205" alt="All bottles on a phone in the Brewhouse style in dark mode"><br><sub>Brewhouse, dark</sub></td>
+  </tr>
+</table>
+
 <p align="center">
   <img src="docs/screenshots/drink-next-desktop.png" width="900" alt="The Drink next page on a desktop, with bottles on wooden shelves">
 </p>
