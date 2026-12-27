@@ -31,6 +31,10 @@ const SHOTS = [
   ['bottles-phone-dark', '/bottles', PHONE, 'dark'],
   ['add-phone', '/bottles/new', PHONE, 'light'],
   ['drink-next-desktop', '/', DESKTOP, 'light'],
+  ['style-brown-cafe', '/', PHONE, 'light', 'brown-cafe'],
+  ['style-brown-cafe-dark', '/bottles', PHONE, 'dark', 'brown-cafe'],
+  ['style-brewhouse', '/', PHONE, 'light', 'brewhouse'],
+  ['style-brewhouse-dark', '/bottles', PHONE, 'dark', 'brewhouse'],
 ]
 
 const data = await mkdtemp(join(tmpdir(), 'cellar-dweller-demo-'))
@@ -46,8 +50,9 @@ try {
   }
   await mkdir(OUT, { recursive: true })
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
-  for (const [name, path, device, colorScheme] of SHOTS) {
+  for (const [name, path, device, colorScheme, style = 'cellar'] of SHOTS) {
     const page = await browser.newPage({ ...device, colorScheme, reducedMotion: 'reduce' })
+    await page.context().addCookies([{ name: 'style', value: style, url: APP }])
     page.on('pageerror', (error) => console.error('page error:', error.message))
     await page.goto(APP + path, { waitUntil: 'networkidle' })
     // Viewport only, top of the page: the pages scroll on below the fold.

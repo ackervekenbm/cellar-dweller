@@ -81,7 +81,7 @@
   }
   @media (prefers-color-scheme: dark) {
     .glass {
-      fill: #6b421d;
+      fill: #a0672f;
     }
   }
 </style>

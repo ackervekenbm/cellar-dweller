@@ -147,7 +147,7 @@ test('a barcode you had before comes from your own cellar', async () => {
 })
 
 test('the amount that makes a bottle special', async () => {
-  expect(await settings.actions.default(event({ specialFrom: '' }))).toMatchObject({ status: 400 })
-  await settings.actions.default(event({ specialFrom: '12,5' }))
-  expect(settings.load({} as never)).toMatchObject({ specialFrom: 12.5 })
+  expect(await settings.actions.special(event({ specialFrom: '' }))).toMatchObject({ status: 400 })
+  await settings.actions.special(event({ specialFrom: '12,5' }))
+  expect(settings.load({ cookies: { get: () => undefined } } as never)).toMatchObject({ specialFrom: 12.5 })
 })

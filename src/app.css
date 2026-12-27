@@ -55,6 +55,48 @@
   }
 }
 
+/* The other styles from Settings (lib/styles.ts): light, then dark. What they leave out stays as it is above. */
+:root[data-style='brown-cafe'] {
+  --corner: .2rem;
+  --ground: light-dark(#eadcc6, #1a0f0b);
+  --card: light-dark(#fdf8ee, #2b1a14);
+  --ink: light-dark(#2b1710, #f8ebda);
+  --quiet: light-dark(#644a3c, #cdb4a0);
+  --line: light-dark(#8f7058, #8a6853);
+  --link: light-dark(#7d1f2d, #f0a3a8);
+  --leaf: light-dark(#7d1f2d, #f0a3a8);
+  --on-leaf: light-dark(#ffffff, #3a0c13);
+  --amber: #e8a93a;
+  --on-amber: #2b1710;
+  --wood: #6b3f22;
+  --wood-dark: light-dark(#43240f, #3a1f0d);
+  --later: light-dark(#ecdfcb, #432b21);
+  --danger: light-dark(#b3261e, #ffb0a2);
+  --bar-ground: light-dark(#3c1c14, #100705);
+  --on-bar: light-dark(#f7e8d3, #f5e4cf);
+  --shadow: light-dark(#2b171033, #00000066);
+}
+:root[data-style='brewhouse'] {
+  --corner: .9rem;
+  --ground: light-dark(#e3e6ea, #12161b);
+  --card: light-dark(#ffffff, #1f262e);
+  --ink: light-dark(#1b2027, #edf1f5);
+  --quiet: light-dark(#4f5966, #b0bac5);
+  --line: light-dark(#7a8490, #667482);
+  --link: light-dark(#94431b, #f3ab80);
+  --leaf: light-dark(#a24a1e, #f3ab80);
+  --on-leaf: light-dark(#ffffff, #351505);
+  --amber: #f5c945;
+  --on-amber: #2a1408;
+  --wood: light-dark(#b9683a, #a35a30);
+  --wood-dark: light-dark(#84431f, #6d3517);
+  --later: light-dark(#e4e8ec, #2f3943);
+  --danger: light-dark(#b00f3a, #ffb0a2);
+  --bar-ground: light-dark(#242b34, #0a0d10);
+  --on-bar: light-dark(#eef1f4, #e8edf2);
+  --shadow: light-dark(#1b202726, #00000066);
+}
+
 /* On the home screen, iOS 26 blurs a band below the status bar (the system does it, not CSS).
    With the header's own 0.75rem this keeps its text 32 px clear. */
 @media (display-mode: standalone) {
@@ -213,7 +255,7 @@ ul.notice {
   outline-color: currentColor;
 }
 /* The outline lies outside the button, on the notice. */
-.notice button:focus-visible {
+.notice :is(button, input):focus-visible {
   outline-color: var(--on-amber);
 }
 .lines {
@@ -250,6 +292,12 @@ button.main,
   background: var(--leaf);
   color: var(--on-leaf);
 }
+/* On a notice, which has nearly the colour of the main button in some styles */
+.notice button.main {
+  border-color: var(--on-amber);
+  background: var(--on-amber);
+  color: var(--amber);
+}
 button.danger {
   color: var(--danger);
 }
@@ -258,6 +306,7 @@ button:active {
 }
 button:disabled {
   border-style: dashed;
+  background: var(--card);
   color: var(--quiet);
   cursor: not-allowed;
 }
@@ -300,6 +349,10 @@ textarea {
 textarea {
   display: block;
   resize: vertical;
+}
+::placeholder {
+  color: var(--quiet);
+  opacity: 1;
 }
 [type='checkbox'] {
   flex: none;
@@ -359,6 +412,12 @@ details.card:not([open]) {
 .tag.past {
   background: var(--danger);
   color: var(--card);
+}
+@media (prefers-color-scheme: dark) {
+  .tag.past {
+    background: #c93a2e; /* --danger is as light as the main button here, and would not stand out */
+    color: #fff;
+  }
 }
 .tag.soon,
 .tag.special {

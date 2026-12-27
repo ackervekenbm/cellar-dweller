@@ -38,6 +38,7 @@ It runs in one small container on a Raspberry Pi or any other box at home.
 - 🥂 **Drank one.** One tap takes it off the shelf, with a rating and a note if you like, and an **Undo**.
 - 🔗 **Ratings a tap away.** Links to the beer on [Untappd](https://untappd.com) and to auctions on Catawiki.
 - 📨 **One message a month.** A Telegram bot of your own says what wants drinking (optional).
+- 🎨 **Three styles.** Cellar, Brown café or Brewhouse, each in light and dark. Choose one in **Settings**, per device.
 - 🍓 **Runs on a Raspberry Pi.** One small container for `amd64` and `arm64`.
 
 <table>
@@ -46,6 +47,15 @@ It runs in one small container on a Raspberry Pi or any other box at home.
     <td align="center"><img src="docs/screenshots/bottle-phone.png" width="205" alt="One bottle on a phone: a 2017 geuze that can wait, with its value"><br><sub>One bottle</sub></td>
     <td align="center"><img src="docs/screenshots/bottles-phone-dark.png" width="205" alt="All bottles on a phone in dark mode, with how many there are and their known value"><br><sub>All bottles, dark mode</sub></td>
     <td align="center"><img src="docs/screenshots/add-phone.png" width="205" alt="Adding a bottle on a phone: a scan button, and the form below it"><br><sub>Add a bottle</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/style-brown-cafe.png" width="205" alt="The Drink next page on a phone in the Brown café style"><br><sub>Brown café</sub></td>
+    <td align="center"><img src="docs/screenshots/style-brown-cafe-dark.png" width="205" alt="All bottles on a phone in the Brown café style in dark mode"><br><sub>Brown café, dark</sub></td>
+    <td align="center"><img src="docs/screenshots/style-brewhouse.png" width="205" alt="The Drink next page on a phone in the Brewhouse style"><br><sub>Brewhouse</sub></td>
+    <td align="center"><img src="docs/screenshots/style-brewhouse-dark.png" width="205" alt="All bottles on a phone in the Brewhouse style in dark mode"><br><sub>Brewhouse, dark</sub></td>
   </tr>
 </table>
 
