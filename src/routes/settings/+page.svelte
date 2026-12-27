@@ -5,6 +5,7 @@
   import { enhance } from '$app/forms'
   import { afterNavigate } from '$app/navigation'
   import { resolve } from '$app/paths'
+  import StylePicker from '#lib/components/StylePicker.svelte'
   import type { PageProps } from './$types'
 
   let { data, form }: PageProps = $props()
@@ -40,7 +41,9 @@
   <p><a class="alone" href={resolve('/')} onclick={back}>Back</a></p>
   <h1>Settings</h1>
 
-  <form class="card" method="POST" {@attach enhance(() => ({ update }) => update({ reset: false }))}>
+  <StylePicker chosen={data.style} />
+
+  <form class="card" method="POST" action="?/special" {@attach enhance(() => ({ update }) => update({ reset: false }))}>
     <h2>Special bottles</h2>
     <p>
       <label>

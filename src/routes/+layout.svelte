@@ -104,6 +104,7 @@
     justify-content: center;
     min-height: var(--bar);
     font: 700 1.0625rem/1.4 var(--slab);
+    font-size: min(1.0625rem, 7vw); /* large text must not break a word */
     text-decoration: none;
   }
   /* A crown cap, in amber on the current page */
@@ -152,6 +153,16 @@
     }
     main {
       padding-bottom: 1.5rem;
+    }
+  }
+
+  /* Forced colours drop every background: the current page needs one of the system's own. */
+  @media (forced-colors: active) {
+    nav {
+      border-top: 1px solid CanvasText;
+    }
+    nav a[aria-current]::before {
+      background: Highlight;
     }
   }
 </style>

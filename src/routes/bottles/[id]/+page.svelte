@@ -114,6 +114,9 @@
   .top p {
     margin-bottom: 0.4rem;
   }
+  .top .tag:not(.past, .soon, .special) {
+    background: var(--card);
+  }
   .plank {
     height: 1.1rem;
     margin-bottom: 1.25rem;
