@@ -5,6 +5,7 @@
   import { resolve } from '$app/paths'
   import Drank from '#lib/components/Drank.svelte'
   import Shelf from '#lib/components/Shelf.svelte'
+  import StylePicker from '#lib/components/StylePicker.svelte'
   import type { PageProps } from './$types'
 
   let { data, form }: PageProps = $props()
@@ -37,6 +38,7 @@
     <h2>Your cellar is empty</h2>
     <p>Add your first bottle: scan its barcode or type its name, and set the date on the label.</p>
   </div>
+  {#if data.welcomeStyle}<StylePicker chosen={data.welcomeStyle} welcome />{/if}
 {/each}
 
 <style>
