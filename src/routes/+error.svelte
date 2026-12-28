@@ -18,8 +18,10 @@
     There is no page at this address.
   {:else if page.status >= 500}
     Cellar Dweller could not do this. Try again in a moment.
-  {:else}
+  {:else if page.status === 404}
     {page.error?.message}
+  {:else}
+    {page.status} {page.error?.message}
   {/if}
 </p>
 <p><a class="button main" href={resolve('/')}>Go to Drink next</a></p>
