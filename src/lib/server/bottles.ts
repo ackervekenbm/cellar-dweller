@@ -207,7 +207,12 @@ const number = (label: string, min: number, max: number, whole = false) => {
   )
 }
 const date = (label: string) =>
-  z.string().refine((value) => !value || isDate(value), `${label} is not a date that exists.`).transform((value) => value || null)
+  z
+    .string()
+    .refine((value) => !value || isDate(value), `${label} is not a date that exists.`)
+    // A browser takes 26 for the year 0026.
+    .refine((value) => !isDate(value) || (value >= '1900' && value < '2101'), `${label} needs a year from 1900 to 2100, in four digits.`)
+    .transform((value) => value || null)
 
 const formSchema = z
   .object({

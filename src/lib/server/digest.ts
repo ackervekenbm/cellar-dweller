@@ -9,7 +9,7 @@ import { env, timeZone } from './env.ts'
 const EVERY_MS = 60_000
 const RETRY_MS = 10 * 60_000
 const TIMEOUT_MS = 15_000
-const MOST_NAMED = 20
+const MOST_NAMED = 15 // Telegram takes 4096 characters, and a line can have 225
 const SENT_KEY = 'reminderSent' // the last month that is done (YYYY-MM): message accepted by Telegram, or nothing due
 
 export interface DigestConfig {

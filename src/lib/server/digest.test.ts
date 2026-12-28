@@ -36,6 +36,14 @@ test('once a month, from the hour on the 1st, about what is past or due soon', a
     '2 beers in your cellar want drinking:\n• 3 × Late (Rack A): past its date (November 2026)\n• 1 × Soon: drink by February 2027\nhttp://cellar.example',
   ])
 })
+test('a full message with the longest names fits in what Telegram takes', async () => {
+  const { db, texts, send } = setup()
+  setSetting(db, 'reminderSent', '2026-12')
+  for (let i = 0; i < 20; i++) addBottle(db, { ...madeUp, name: 'N'.repeat(120), place: 'P'.repeat(60), count: 999, bestBefore: '2026-09-30' })
+  await send('2027-01-01T09:00:00')
+  expect(texts[0]).toContain('and 5 more')
+  expect(texts[0].length).toBeLessThan(4096)
+})
 test('no message when nothing is due, also not later that month', async () => {
   const { db, texts, send } = setup()
   setSetting(db, 'reminderSent', '2026-12')
