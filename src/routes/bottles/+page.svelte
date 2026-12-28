@@ -43,8 +43,8 @@
   </div>
 </dl>
 
-<!-- The focus stays on Order, or every step with the arrow keys would lose it. -->
-<form class="filter" data-sveltekit-reset="false">
+<!-- The focus stays on Order, or every step with the arrow keys would lose it. Not on Search: a phone's keyboard would cover what was found. -->
+<form class="filter" data-sveltekit-reset="false" onsubmit={(event) => event.currentTarget.q.blur()}>
   <label>Search <input type="search" name="q" value={data.query} /></label>
   <label>
     Order
