@@ -1,18 +1,34 @@
 // Copyright © 2026 Bram Van Den Ackerveken (https://github.com/ackervekenbm)
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { refreshAll } from '$app/navigation'
+import { navigating } from '$app/state'
 import { saveOnce } from './saveOnce.ts'
+
+vi.mock('$app/navigation', () => ({ refreshAll: vi.fn() }))
+vi.mock('$app/state', () => ({ navigating: { complete: null } }))
 
 type Input = Parameters<ReturnType<typeof saveOnce>>[0]
 type Done = (opts: { result: object; update: () => Promise<void> }) => Promise<void>
+
+const page = { pathname: '/bottles/1' }
+beforeEach(() => {
+  page.pathname = '/bottles/1'
+  vi.stubGlobal('location', page)
+})
+afterEach(() => {
+  vi.clearAllMocks()
+  vi.unstubAllGlobals()
+})
 
 function setup() {
   const report = vi.fn()
   const saved = vi.fn()
   const submit = saveOnce(report, saved)
   const cancel = vi.fn()
-  return { report, saved, cancel, tap: () => submit({ cancel } as unknown as Input) as unknown as Done | undefined }
+  const formElement = { isConnected: true }
+  return { report, saved, cancel, formElement, tap: () => submit({ cancel, formElement } as unknown as Input) as unknown as Done | undefined }
 }
 
 it('sends a second tap only after the first is answered', async () => {
@@ -69,4 +85,57 @@ it.each([
   tap()
   expect(cancel).not.toHaveBeenCalled()
   expect(report).toHaveBeenLastCalledWith('')
+})
+
+it('keeps the fields after a save, as a reset would bring back the values from before it', async () => {
+  const { tap } = setup()
+  const update = vi.fn()
+  await tap()!({ result: { type: 'success' }, update })
+  expect(update).toHaveBeenCalledWith({ reset: false })
+})
+
+it('leaves the user where they went during a slow save, and can save again', async () => {
+  const { tap, saved } = setup()
+  const update = vi.fn()
+  const done = tap()!
+  page.pathname = '/bottles/2'
+  await done({ result: { type: 'success' }, update })
+  expect(update).not.toHaveBeenCalled()
+  expect(refreshAll).toHaveBeenCalledOnce() // or a new bottle would be missing from the list there
+  expect(saved).not.toHaveBeenCalled()
+  expect(tap()).toBeTypeOf('function')
+})
+
+it('waits for a page that is still loading, and leaves a form there alone', async () => {
+  const { tap } = setup()
+  const update = vi.fn()
+  const done = tap()!
+  const second = Promise.resolve().then(() => void (page.pathname = '/bottles/new'))
+  // Another link was tapped before the first page was there.
+  const first = Promise.reject(new Error('navigation aborted')).finally(() => Object.assign(navigating, { complete: second }))
+  Object.assign(navigating, { complete: first })
+  await done({ result: { type: 'redirect' }, update })
+  Object.assign(navigating, { complete: null })
+  expect(update).not.toHaveBeenCalled()
+  expect(refreshAll).not.toHaveBeenCalled()
+})
+
+it('comes back for a save that was refused', async () => {
+  const { tap } = setup()
+  const update = vi.fn()
+  const done = tap()!
+  page.pathname = '/bottles/2'
+  await done({ result: { type: 'failure' }, update })
+  expect(update).toHaveBeenCalledOnce()
+})
+
+it('follows a redirect only from a form that is still on the page', async () => {
+  const { tap, formElement } = setup()
+  const update = vi.fn()
+  await tap()!({ result: { type: 'redirect' }, update })
+  expect(update).toHaveBeenCalledOnce()
+  const done = tap()!
+  formElement.isConnected = false // left, and came back to a new form at the same address
+  await done({ result: { type: 'redirect' }, update })
+  expect(update).toHaveBeenCalledOnce()
 })
