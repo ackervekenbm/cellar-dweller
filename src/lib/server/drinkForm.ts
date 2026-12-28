@@ -22,7 +22,13 @@ export const drinkActions = {
     const id = number(form, 'id')
     const drunk = drinkOne(db, id, number(form, 'seen'), localToday())
     const bottle = getBottle(db, id, localToday())
-    if (!bottle || !drunk) return { message: 'This page was out of date, so nothing was changed. Look again and tap once more.' } satisfies DrinkResult
+    if (!bottle) return { message: 'This page was out of date, so nothing was changed. That bottle is no longer there.' } satisfies DrinkResult
+    // An earlier tap may have counted while its answer got lost, so never just ask for another tap.
+    if (!drunk) {
+      return {
+        message: `This page was out of date, so nothing was changed. ${bottle.name}: ${bottle.count} left. If that is right, don't tap again.`,
+      } satisfies DrinkResult
+    }
     const left = bottle.count ? `${bottle.count} left.` : 'That was the last one.'
     return { message: `Cheers! ${bottle.name}: ${left}`, drunk } satisfies DrinkResult
   },
