@@ -50,8 +50,8 @@
       <h1>{bottle.name}</h1>
       {#if bottle.brewery}<p class="quiet">{bottle.brewery}</p>{/if}
       <p>{facts(bottle)}</p>
-      <p><span class={['tag', bottle.when]}>{advice(bottle)}</span></p>
-      {#if bottle.special}<p><span class="tag special">Worth a look before you open it</span></p>{/if}
+      {#if bottle.count}<p><span class={['tag', bottle.when]}>{advice(bottle)}</span></p>{/if}
+      {#if bottle.count && bottle.special}<p><span class="tag special">Worth a look before you open it</span></p>{/if}
     </div>
   </div>
   <div class="plank"></div>
@@ -98,7 +98,8 @@
   <div class="delete">
     <SaveForm action="?/delete">
       <button class="danger">Delete this entry</button>
-      <p>For a mistake. Did you drink it? Then use Drank one.</p>
+      <p>For a mistake. {#if bottle.count}Did you drink it? Then use Drank one.{/if}
+        {#if data.drunk.length}Deleting also removes what you drank of it, with your ratings and notes.{/if}</p>
     </SaveForm>
   </div>
 </div>

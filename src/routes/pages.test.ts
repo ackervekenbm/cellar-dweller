@@ -142,11 +142,22 @@ test('editing saves; a bottle that is not there is a 404', async () => {
   for (const page of [one, edit, price]) expect(await run(() => page.load(event({}, 999)))).toMatchObject({ status: 404 })
 })
 
+test('an entry with none left is found by a search, last, and counts for nothing', () => {
+  addBottle(getDb(), { ...madeUp, name: 'Old none', count: 0, bestBefore: '2020-01-01' })
+  addBottle(getDb(), { ...madeUp, name: 'Old some' })
+  const list = (query: string) => bottles.load(event({}, 0, query)) as { total: number; bottles: { name: string }[] }
+  expect(list('').bottles.map((b) => b.name)).toEqual(['Old some'])
+  expect(list('?q=old').bottles.map((b) => b.name)).toEqual(['Old some', 'Old none'])
+  expect(list('?q=old&sort=name').bottles.map((b) => b.name)).toEqual(['Old some', 'Old none'])
+  expect(list('?q=old').total).toBe(3)
+})
+
 test('deleting can be undone from the page after it', async () => {
   const id = addBottle(getDb(), madeUp)
   expect(await run(() => one.actions.delete(event({}, id)))).toMatchObject({ status: 303, location: `/bottles?deleted=${id}` })
   expect(bottles.load(event({}, 0, `?deleted=${id}`))).toMatchObject({ deleted: { id, name: 'Old Grumbler' }, total: 0 })
-  await bottles.actions.restore(event({ id: String(id) }))
+  expect(await bottles.actions.restore(event({ id: String(id) }))).toEqual({ message: 'It is back.' })
+  expect(await bottles.actions.restore(event({ id: '999' }))).toEqual({ message: 'It was already removed for good.' })
   expect(bottles.load(event({}, 0, `?deleted=${id}`))).toMatchObject({ deleted: null, total: 3 })
 })
 
