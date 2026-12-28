@@ -126,6 +126,7 @@ describe('the form', () => {
     ['abv', 'strong', 'Alcohol must be a number from 0 to 70.'],
     ['count', '1.5', 'Number of bottles must be a whole number from 0 to 999.'],
     ['bestBefore', '2027-02-30', 'Best before is not a date that exists.'],
+    ['drinkBy', '0026-06-30', 'Drink by needs a year from 1900 to 2100, in four digits.'],
     ['barcode', '12ab', 'A barcode has 8 to 14 digits.'],
     ['name', 'x'.repeat(121), 'Name can have at most 120 characters.'],
   ])('%s %s is refused in words', (field, value, message) => {
