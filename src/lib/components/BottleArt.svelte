@@ -26,7 +26,7 @@
 </script>
 
 {#if photo}
-  <img class={{ large }} src="{resolve('/bottles/[id]/photo', { id: String(bottle.id) })}?v={photo}" alt="Photo of {bottle.name}" />
+  <img class={{ large }} loading="lazy" src="{resolve('/bottles/[id]/photo', { id: String(bottle.id) })}?v={photo}" alt="Photo of {bottle.name}" />
 {:else}
   <svg class={{ large }} viewBox="0 0 60 120" aria-hidden="true">
     {#if corked}

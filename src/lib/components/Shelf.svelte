@@ -61,6 +61,7 @@
     outline-color: #fff;
   }
   .bottle {
+    position: relative;
     display: flex;
     align-items: flex-end;
     gap: 0.9rem;
@@ -80,6 +81,12 @@
     color: inherit;
     font: 700 1.25rem/1.25 var(--slab);
     text-decoration-color: var(--line);
+  }
+  /* The whole bottle opens its page, not only the name. */
+  a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
   }
   .look {
     padding-left: 0.6rem;

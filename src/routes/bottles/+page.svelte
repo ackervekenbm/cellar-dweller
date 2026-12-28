@@ -43,7 +43,8 @@
   </div>
 </dl>
 
-<form class="filter">
+<!-- The focus stays on Order, or every step with the arrow keys would lose it. -->
+<form class="filter" data-sveltekit-reset="false">
   <label>Search <input type="search" name="q" value={data.query} /></label>
   <label>
     Order

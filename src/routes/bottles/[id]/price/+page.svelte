@@ -80,7 +80,7 @@
         {#each listings as { title, url, amount, currency, bottles, bids, source, kind }, i (i)}
           <li class="card">
             <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- another site -->
-            <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+            <a class="alone" href={url} target="_blank" rel="noopener noreferrer">{title}</a>
             <span class="quiet">{source}{bids === null ? '' : `, auction with ${bids} ${bids === 1 ? 'bid' : 'bids'}`}</span>
             <form method="POST" action="?/use" {@attach enhance(() => ({ update }) => update({ reset: false }))}>
               <strong>{money(amount, currency)}</strong>
@@ -120,9 +120,10 @@
   }
   li.card {
     margin-bottom: 0.75rem;
-    padding: 0.8rem 1rem;
+    padding: 0.4rem 1rem 0.8rem;
   }
   li > a {
+    padding-bottom: 0.5rem;
     font-weight: 600;
   }
   li > span {
