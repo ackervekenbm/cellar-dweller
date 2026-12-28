@@ -3,6 +3,7 @@
 
 import type { SubmitFunction } from '$app/forms'
 import { refreshAll } from '$app/navigation'
+import { navigating } from '$app/state'
 
 const SLOW_MS = 1000
 
@@ -25,10 +26,13 @@ export function saveOnce(
     const timer = setTimeout(() => slow?.(true), SLOW_MS)
     return async ({ result, update }) => {
       try {
-        // The user tapped a link meanwhile, or left and came back to a new form: `update` would come back here and
-        // drop what is typed there. A refused save does come back, or nobody would know it was not stored.
+        // A link tapped meanwhile may still be loading; one that is cancelled is no problem here.
+        if (navigating.complete) await navigating.complete.catch(() => {})
+        // The user went elsewhere, or left and came back to a new form: `update` would come back here and drop
+        // what is typed there. A refused save does come back, or nobody would know it was not stored.
         if (result.type !== 'failure' && (location.pathname !== from || (result.type === 'redirect' && !formElement.isConnected))) {
-          if (result.type !== 'error') await refreshAll() // that page was loaded before the save
+          // That page was loaded before the save. Not a page to type a bottle on: a refresh could change its fields.
+          if (result.type !== 'error' && !/\/(new|edit)$/.test(location.pathname)) await refreshAll()
           return
         }
         if (result.type === 'error') {

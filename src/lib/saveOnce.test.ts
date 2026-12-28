@@ -3,9 +3,11 @@
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { refreshAll } from '$app/navigation'
+import { navigating } from '$app/state'
 import { saveOnce } from './saveOnce.ts'
 
 vi.mock('$app/navigation', () => ({ refreshAll: vi.fn() }))
+vi.mock('$app/state', () => ({ navigating: { complete: null } }))
 
 type Input = Parameters<ReturnType<typeof saveOnce>>[0]
 type Done = (opts: { result: object; update: () => Promise<void> }) => Promise<void>
@@ -16,6 +18,7 @@ beforeEach(() => {
   vi.stubGlobal('location', page)
 })
 afterEach(() => {
+  vi.clearAllMocks()
   vi.unstubAllGlobals()
 })
 
@@ -101,6 +104,18 @@ it('leaves the user where they went during a slow save, and can save again', asy
   expect(refreshAll).toHaveBeenCalledOnce() // or a new bottle would be missing from the list there
   expect(saved).not.toHaveBeenCalled()
   expect(tap()).toBeTypeOf('function')
+})
+
+it('waits for a page that is still loading, and leaves a form there alone', async () => {
+  const { tap } = setup()
+  const update = vi.fn()
+  const done = tap()!
+  const arrives = Promise.resolve().then(() => void (page.pathname = '/bottles/new'))
+  Object.assign(navigating, { complete: arrives })
+  await done({ result: { type: 'redirect' }, update })
+  Object.assign(navigating, { complete: null })
+  expect(update).not.toHaveBeenCalled()
+  expect(refreshAll).not.toHaveBeenCalled()
 })
 
 it('comes back for a save that was refused', async () => {
