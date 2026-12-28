@@ -2,7 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { refreshAll } from '$app/navigation'
 import { saveOnce } from './saveOnce.ts'
+
+vi.mock('$app/navigation', () => ({ refreshAll: vi.fn() }))
 
 type Input = Parameters<ReturnType<typeof saveOnce>>[0]
 type Done = (opts: { result: object; update: () => Promise<void> }) => Promise<void>
@@ -95,8 +98,18 @@ it('leaves the user where they went during a slow save, and can save again', asy
   page.pathname = '/bottles/2'
   await done({ result: { type: 'success' }, update })
   expect(update).not.toHaveBeenCalled()
+  expect(refreshAll).toHaveBeenCalledOnce() // or a new bottle would be missing from the list there
   expect(saved).not.toHaveBeenCalled()
   expect(tap()).toBeTypeOf('function')
+})
+
+it('comes back for a save that was refused', async () => {
+  const { tap } = setup()
+  const update = vi.fn()
+  const done = tap()!
+  page.pathname = '/bottles/2'
+  await done({ result: { type: 'failure' }, update })
+  expect(update).toHaveBeenCalledOnce()
 })
 
 it('follows a redirect only from a form that is still on the page', async () => {

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import type { SubmitFunction } from '$app/forms'
+import { refreshAll } from '$app/navigation'
 
 const SLOW_MS = 1000
 
@@ -24,10 +25,12 @@ export function saveOnce(
     const timer = setTimeout(() => slow?.(true), SLOW_MS)
     return async ({ result, update }) => {
       try {
-        // The user tapped a link meanwhile: `update` would come back here and drop what is typed there.
-        if (location.pathname !== from) return
-        // Or left and came back, to a new form at the same address.
-        if (result.type === 'redirect' && !formElement.isConnected) return
+        // The user tapped a link meanwhile, or left and came back to a new form: `update` would come back here and
+        // drop what is typed there. A refused save does come back, or nobody would know it was not stored.
+        if (result.type !== 'failure' && (location.pathname !== from || (result.type === 'redirect' && !formElement.isConnected))) {
+          if (result.type !== 'error') await refreshAll() // that page was loaded before the save
+          return
+        }
         if (result.type === 'error') {
           // No connection is a 500 here too, and then the server may have saved it all the same.
           const { status, message } = result.error
