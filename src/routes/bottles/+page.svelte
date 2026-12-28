@@ -2,10 +2,11 @@
      SPDX-License-Identifier: AGPL-3.0-or-later -->
 
 <script lang="ts">
-  import { enhance } from '$app/forms'
   import { resolve } from '$app/paths'
   import Drank from '#lib/components/Drank.svelte'
+  import SaveForm from '#lib/components/SaveForm.svelte'
   import Shelf from '#lib/components/Shelf.svelte'
+  import { focusOn } from '#lib/focusOn.ts'
   import { euros } from '#lib/show.ts'
   import type { PageProps } from './$types'
 
@@ -24,11 +25,15 @@
 <Drank result={form} />
 
 {#if data.deleted}
-  <form class="notice row" method="POST" action="?/restore" {@attach enhance()}>
-    <input type="hidden" name="id" value={data.deleted.id} />
-    <span role="status">Deleted {data.deleted.name}.</span>
-    <button>Undo</button>
-  </form>
+  <div class="notice" tabindex="-1" {@attach focusOn(data.deleted.id)}>
+    <SaveForm action="?/restore">
+      <input type="hidden" name="id" value={data.deleted.id} />
+      <div class="row">
+        <span>Deleted {data.deleted.name}.</span>
+        <button>Undo</button>
+      </div>
+    </SaveForm>
+  </div>
 {/if}
 
 <dl class="facts card">
