@@ -4,7 +4,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { resolve } from '$app/paths'
-  import { FILLED, filledIn, fillIn, type Facts } from '#lib/cellar/fill.ts'
+  import { allFilled, FILLED, filledIn, fillIn, type Facts } from '#lib/cellar/fill.ts'
   import FindBeer, { type Known } from '#lib/components/FindBeer.svelte'
   import PhotoInput from '#lib/components/PhotoInput.svelte'
   import SaveForm from '#lib/components/SaveForm.svelte'
@@ -31,7 +31,7 @@
   })
 
   // What each way of finding a beer filled in last: only that makes room for its next find.
-  const last: Partial<Record<'scan' | 'paste' | 'pick', Facts>> = {}
+  let last: Partial<Record<'scan' | 'paste' | 'pick', Facts>> = {}
   function fill(beer: Known, from: keyof typeof last) {
     const known = { ...beer, sizeCl: beer.sizeMl && beer.sizeMl / 10 }
     const found: Facts = Object.fromEntries(FILLED.map((name) => [name, String(known[name] || '')]))
@@ -40,8 +40,10 @@
       // Style and strength from the label or the barcode are better than these; from an earlier pick they are not.
       for (const name of ['style', 'abv'] as const) if (now[name] && now[name] !== last.pick?.[name]) found[name] = ''
     }
-    // The same code again, and this time nobody answers: what is there is still right.
-    const again = !beer.name && !!found.barcode && found.barcode === now.barcode
+    // Another barcode is another bottle: nothing that was found for the first one stays.
+    if (from === 'scan' && now.barcode && now.barcode !== found.barcode) last = { scan: allFilled(now, Object.values(last)) }
+    // The same barcode again: what is there is still right, also when nobody answers this time.
+    const again = !!found.barcode && found.barcode === now.barcode
     const after = fillIn(now, found, again ? {} : last[from])
     for (const name of FILLED) field(name).value = after[name]!
     last[from] = filledIn(now, after, last[from])
