@@ -90,6 +90,27 @@ test('adding needs a valid form, and gives it back when it is not', async () => 
   expect(response.headers.get('content-type')).toBe('image/jpeg')
 })
 
+test('a form that is sent again adds the bottle once', async () => {
+  const send = async (more: Record<string, string | Blob>) =>
+    ((await run(() => add.actions.default(event({ ...toValues(null), name: 'Twin', ...more })))) as { location: string }).location
+  const first = await send({ key: 'form-1' })
+  expect(await send({ key: 'form-1' })).toBe(first)
+  const id = Number(first.split('/').at(-1))
+  const jpeg = (last: number) => new Blob([new Uint8Array([0xff, 0xd8, 0xff, last])])
+  const stored = async () => new Uint8Array(await (await photo.GET(event({}, id))).arrayBuffer())[3]
+  // A photo chosen before the second try is kept, but never replaces one.
+  for (const last of [1, 2]) expect(await send({ key: 'form-1', photo: jpeg(last) })).toBe(first)
+  expect(await stored()).toBe(1)
+  expect(listBottles(getDb(), today)).toHaveLength(1)
+  // The browser's Back button can bring the same form back, for the next bottle.
+  expect(await send({ key: 'form-1', name: 'Other twin' })).not.toBe(first)
+  expect(await send({ key: 'form-2' })).not.toBe(first)
+  // Without a key (an older page) or once deleted, it is a new bottle.
+  expect(await send({})).not.toBe(await send({}))
+  await run(() => one.actions.delete(event({}, id)))
+  expect(await send({ key: 'form-1' })).not.toBe(first)
+})
+
 test('another year of the same beer starts without the dates of the first', () => {
   const id = addBottle(getDb(), { ...madeUp, bottledYear: 2019, bestBefore: '2030-01-01', count: 5 })
   expect(add.load(event({}, 0, `?like=${id}`))).toMatchObject({

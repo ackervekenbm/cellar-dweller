@@ -254,8 +254,8 @@ ul.notice {
 .notice :focus-visible {
   outline-color: currentColor;
 }
-/* The outline lies outside the button, on the notice. */
-.notice :is(button, input):focus-visible {
+/* These outlines lie outside, on the notice around them. */
+.notice :is(button, input, .notice):focus-visible {
   outline-color: var(--on-amber);
 }
 .lines {
