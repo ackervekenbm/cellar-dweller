@@ -9,9 +9,9 @@ export function bottlesIn(title: string): number {
   // Sizes first, or "75cl" and "x 33cl" would count as numbers of bottles.
   const text = title.toLowerCase().replace(/\d+(?:[.,]\d+)?\s*(?:cl|ml|oz|l)\b/g, ' ')
   const found =
-    // Only the plural: in "Westvleteren 12 bottle" the number is the beer.
-    text.match(/(?:^|[^\w.,|#-])(\d{1,2})\s*(?:pack|bottles|btls|flessen)\b/) ??
-    text.match(/(?:^|[^\w.,|#-])(\d{1,2})\s*(?:x\b|×|times\b)/) ??
+    text.match(/(?:\bx|×)\s?(\d{1,2})\s*(?:pack|bottles|btls|flessen)\b/) ?? // "12 x 6 bottles"
+    // Not one "bottle": in "Westvleteren 12 bottle" the number is the beer.
+    text.match(/(?:^|[^\w.,|#-])(\d{1,2})\s*(?:x\b|×|times\b|(?:pack|bottles|btls|flessen|(?:bottle|btl) (?:lot|case|box|set|pack))\b)/) ??
     text.match(/(?:\bx|×)\s?(\d{1,2})\b(?!\s*[°%])/) ??
     text.match(/\b(six|twelve)[ -]?pack\b/)
   const count = found ? (WORDS[found[1]] ?? Number(found[1])) : 1

@@ -112,9 +112,9 @@ test('a form that is sent again adds the bottle once', async () => {
 })
 
 test('another year of the same beer starts without the dates of the first', () => {
-  const id = addBottle(getDb(), { ...madeUp, barcode: '54000000', bottledYear: 2019, bestBefore: '2030-01-01', count: 5 })
+  const id = addBottle(getDb(), { ...madeUp, bottledYear: 2019, bestBefore: '2030-01-01', count: 5 })
   expect(add.load(event({}, 0, `?like=${id}`))).toMatchObject({
-    values: { name: 'Old Grumbler', style: 'tripel', barcode: '', bottledYear: '', bestBefore: '', count: '1' },
+    values: { name: 'Old Grumbler', style: 'tripel', bottledYear: '', bestBefore: '', count: '1' },
   })
 })
 

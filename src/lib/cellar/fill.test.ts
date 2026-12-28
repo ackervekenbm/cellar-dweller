@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { expect, test } from 'vitest'
-import { fillIn, type Facts } from './fill.ts'
+import { fillIn, filledIn, type Facts } from './fill.ts'
 
 const typed: Facts = { name: 'grum', brewery: '', style: '', abv: '', sizeCl: '33', barcode: '' }
 const wrong: Facts = { name: 'Old Grumbler', brewery: 'Voorbeeld', style: 'quadrupel', abv: '10' }
@@ -14,4 +14,13 @@ test('the next one takes the facts of the first out again', () => {
   const now = fillIn(typed, wrong)
   expect(fillIn(now, { name: 'Other' }, wrong)).toEqual({ ...typed, name: 'Other' })
   expect(fillIn({ ...now, style: 'my own words' }, { name: 'Other' }, wrong)).toMatchObject({ style: 'my own words', abv: '' })
+})
+test('what was typed stays, also when the first beer said the same', () => {
+  const now = { ...typed, brewery: 'Voorbeeld' }
+  const after = fillIn(now, wrong)
+  const filled = filledIn(now, after)
+  expect(filled).toEqual({ name: 'Old Grumbler', style: 'quadrupel', abv: '10' })
+  expect(fillIn(after, { name: 'Other' }, filled)).toEqual({ ...now, name: 'Other' })
+  // The same beer again: its facts are still the find's.
+  expect(filledIn(after, fillIn(after, wrong, filled), filled)).toEqual(filled)
 })

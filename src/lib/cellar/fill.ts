@@ -10,3 +10,7 @@ export type Facts = Partial<Record<(typeof FILLED)[number], string>>
  */
 export const fillIn = (now: Facts, found: Facts, before: Facts = {}): Facts =>
   Object.fromEntries(FILLED.map((name) => [name, found[name] || (now[name] === before[name] ? '' : now[name])]))
+
+/** What of the form came from a find: what it changed, and what an earlier one (`before`) had put there. */
+export const filledIn = (now: Facts, after: Facts, before: Facts = {}): Facts =>
+  Object.fromEntries(FILLED.filter((name) => after[name] !== now[name] || now[name] === before[name]).map((name) => [name, after[name]]))

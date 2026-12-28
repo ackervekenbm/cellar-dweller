@@ -15,6 +15,9 @@ test.each([
   ['Sahtipaja Mead Seat, 7 bottles', 7],
   ['1 bottle (75cl) of CANTILLON FOU FOUNE 2022', 1],
   ['Westvleteren 12 x 6 bottles', 6],
+  ['6 x Westvleteren 12 bottles', 6],
+  ['Lot of 3 x Rochefort 8 bottles 33cl', 3],
+  ['12 bottle case Orval', 12],
   // Nothing here says how many.
   ['Westvleteren 12 bottle', 1],
   ['Rochefort 10 btl', 1],
