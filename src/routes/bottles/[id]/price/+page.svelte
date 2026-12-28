@@ -4,6 +4,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms'
   import { resolve } from '$app/paths'
+  import SaveForm from '#lib/components/SaveForm.svelte'
   import { focusOn } from '#lib/focusOn.ts'
   import { elsewhere } from '#lib/links.ts'
   import type { Listing } from '#lib/server/prices.ts'
@@ -13,9 +14,11 @@
   let { data, form }: PageProps = $props()
 
   let busy = $state(false)
+  let failed = $state('')
   // Kept while another form on the page is answered.
   let results = $state.raw<{ listings: Listing[]; failed: string[]; query: string } | null>(null)
   let shown = $derived(form && 'listings' in form ? (form as NonNullable<typeof results>) : results)
+  // Gone once a new search or save starts.
   let message = $derived(form && 'message' in form ? form.message : undefined)
   let links = $derived(elsewhere(data.bottle))
 
@@ -33,12 +36,12 @@
   <title>Price of {data.bottle.name} · Cellar Dweller</title>
 </svelte:head>
 
-<div class="narrow">
+<div class="narrow" onsubmit={() => (message = undefined)}>
   <p><a class="alone" href={resolve('/bottles/[id]', { id: String(data.bottle.id) })}>Back to {data.bottle.name}</a></p>
   <h1>What is it worth?</h1>
 
   {#if message}
-    <p class="notice alert" role="alert">{message}</p>
+    <p class="notice alert" role="alert" tabindex="-1" {@attach focusOn(form)}>{message}</p>
   {/if}
 
   <form
@@ -47,10 +50,13 @@
     action="?/search"
     {@attach enhance(() => {
       busy = true
+      failed = ''
       return async ({ result, update }) => {
         busy = false
-        if (result.type === 'success') results = result.data as NonNullable<typeof results>
+        // `enhance` itself would show the error page, and lose the words and what was found before.
+        if (result.type === 'error') return void (failed = 'The search did not work. Check your connection and try again.')
         await update({ reset: false })
+        if (result.type === 'success') results = result.data as NonNullable<typeof results> // after `update`, which moves the focus
       }
     })}
   >
@@ -59,6 +65,9 @@
       Fewer words find more. Add the year for an old bottle.
     </p>
     <button class="main" disabled={busy}>{busy ? 'Searching, up to half a minute…' : 'Search prices'}</button>
+    {#if failed}
+      <p class="notice alert failed" role="alert" tabindex="-1" {@attach focusOn(failed)}>{failed}</p>
+    {/if}
   </form>
 
   <div role="status">
@@ -82,14 +91,16 @@
             <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- another site -->
             <a class="alone" href={url} target="_blank" rel="noopener noreferrer">{title}</a>
             <span class="quiet">{source}{bids === null ? '' : `, auction with ${bids} ${bids === 1 ? 'bid' : 'bids'}`}</span>
-            <form method="POST" action="?/use" {@attach enhance(() => ({ update }) => update({ reset: false }))}>
-              <strong>{money(amount, currency)}</strong>
-              <label>for <input name="bottles" inputmode="numeric" value={bottles} aria-label="Number of bottles" /> {bottles === 1 ? 'bottle' : 'bottles'}</label>
-              {#each Object.entries({ amount, currency, source, url, kind }) as [name, value] (name)}
-                <input type="hidden" {name} {value} />
-              {/each}
-              <button aria-label="Use this price: {title}">Use this</button>
-            </form>
+            <SaveForm action="?/use">
+              <div class="use">
+                <strong>{money(amount, currency)}</strong>
+                <label>for <input name="bottles" inputmode="numeric" value={bottles} aria-label="Number of bottles" /> {bottles === 1 ? 'bottle' : 'bottles'}</label>
+                {#each Object.entries({ amount, currency, source, url, kind }) as [name, value] (name)}
+                  <input type="hidden" {name} {value} />
+                {/each}
+                <button aria-label="Use this price: {title}">Use this</button>
+              </div>
+            </SaveForm>
           </li>
         {/each}
       </ul>
@@ -103,13 +114,13 @@
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- another site -->
       <a href={links.catawiki} target="_blank" rel="noopener noreferrer">Catawiki</a>.
     </p>
-    <form method="POST" action="?/own" {@attach enhance()}>
+    <SaveForm action="?/own">
       <p>
         <label>Value of one bottle, in € <input name="euros" inputmode="decimal" value={data.bottle.worth?.euros ?? ''} /></label>
         Empty takes the value away.
       </p>
       <button>Save the value</button>
-    </form>
+    </SaveForm>
   </section>
 </div>
 
@@ -130,12 +141,16 @@
     display: block;
     font-size: 0.95rem;
   }
-  li form {
+  .use {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 0.75rem;
     margin-top: 0.5rem;
+  }
+  .failed {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
   }
   li strong {
     font: 800 1.25rem var(--slab);

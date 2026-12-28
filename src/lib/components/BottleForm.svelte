@@ -3,10 +3,10 @@
 
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { enhance } from '$app/forms'
   import { resolve } from '$app/paths'
   import FindBeer, { type Known } from '#lib/components/FindBeer.svelte'
   import PhotoInput from '#lib/components/PhotoInput.svelte'
+  import SaveForm from '#lib/components/SaveForm.svelte'
   import { focusOn } from '#lib/focusOn.ts'
   import type { Beer } from '#lib/server/beers.ts'
   import type { BottleValues } from '#lib/server/bottles.ts'
@@ -16,14 +16,18 @@
     errors?: string[]
     button: string
     adding?: boolean
+    sendKey?: string // the same when the add form is sent again
   }
-  let { values, errors, button, adding = false }: Props = $props()
+  let { values, errors, button, adding = false, sendKey }: Props = $props()
 
-  let form: HTMLFormElement
-  const field = (name: keyof BottleValues) => form.elements.namedItem(name) as HTMLInputElement
+  let form = $state<HTMLFormElement>()
+  const field = (name: keyof BottleValues) => form!.elements.namedItem(name) as HTMLInputElement
   // Only useful with JavaScript, so only shown then.
   let mounted = $state(false)
-  onMount(() => void (mounted = true))
+  onMount(() => {
+    mounted = true
+    return () => clearTimeout(timer) // no suggestions for a form that is gone
+  })
 
   /** Fills in what is known, and leaves the rest as it is. */
   function fill(beer: Known) {
@@ -79,7 +83,10 @@
   <FindBeer name={() => field('name').value} onfound={fill} />
 {/if}
 
-<form method="POST" enctype="multipart/form-data" bind:this={form} {@attach enhance()}>
+<SaveForm enctype="multipart/form-data" bind:element={form}>
+  {#if sendKey}
+    <input type="hidden" name="key" value={sendKey} />
+  {/if}
   <input type="hidden" name="untappd" value={values.untappd} />
   <p>
     <label>
@@ -147,7 +154,7 @@
     </p>
   </fieldset>
   <p><button class="main">{button}</button></p>
-</form>
+</SaveForm>
 
 <style>
   .pair {

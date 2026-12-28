@@ -81,6 +81,11 @@ describe('searching', () => {
   })
 })
 
+test('an answer in which no product can be read is a failure, not "nothing found"', async () => {
+  const { fetchFn } = answers({ sold: page(card(1, 'A', '10.00')), sale: page(card(2, 'B', '20.00')), shop: shop({ title: 'changed' }), other: shop() })
+  expect((await findPrices('x', fetchFn)).failed).toEqual(['Belgian Beer Factory'])
+})
+
 describe('worth', () => {
   const picked = { amount: '75', currency: 'USD', bottles: '6', source: 'MyBeerCollectibles', kind: 'sold', url: 'https://www.mybeercollectibles.com/listing/a/1' }
   test('is per bottle, in euros', () => {

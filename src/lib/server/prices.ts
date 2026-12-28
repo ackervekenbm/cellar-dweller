@@ -75,7 +75,9 @@ const productSchema = z.object({
 export async function shopProducts(shop: Shop, query: string, fetchFn: typeof fetch) {
   const response = await get(`${SHOPS[shop]}/nl/search/${encodeURIComponent(query)}/?format=json`, fetchFn, 15)
   const { collection } = shopSchema.parse(await response.json())
-  return collection.products.flatMap((product) => productSchema.safeParse(product).data ?? [])
+  const products = collection.products.flatMap((product) => productSchema.safeParse(product).data ?? [])
+  if (collection.products.length && !products.length) throw new Error('unknown products')
+  return products
 }
 
 async function shopListings(shop: Shop, query: string, fetchFn: typeof fetch): Promise<Listing[]> {
