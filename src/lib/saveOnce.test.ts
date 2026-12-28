@@ -110,8 +110,10 @@ it('waits for a page that is still loading, and leaves a form there alone', asyn
   const { tap } = setup()
   const update = vi.fn()
   const done = tap()!
-  const arrives = Promise.resolve().then(() => void (page.pathname = '/bottles/new'))
-  Object.assign(navigating, { complete: arrives })
+  const second = Promise.resolve().then(() => void (page.pathname = '/bottles/new'))
+  // Another link was tapped before the first page was there.
+  const first = Promise.reject(new Error('navigation aborted')).finally(() => Object.assign(navigating, { complete: second }))
+  Object.assign(navigating, { complete: first })
   await done({ result: { type: 'redirect' }, update })
   Object.assign(navigating, { complete: null })
   expect(update).not.toHaveBeenCalled()
