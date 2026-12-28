@@ -42,8 +42,9 @@ npm run build && npm test   # typecheck, lint, app build, then vitest
   dates out.
 - **Bottles:** `#lib/server/bottles.ts` has one zod schema for add and edit. An
   entry is one beer, size, year and date, with a count. `drinkOne` needs the
-  count its page showed and changes nothing when that is out of date. Deleting
-  only marks an entry; `init` removes it for good a day later.
+  count its page showed and changes nothing when that is out of date;
+  `updateBottle` then leaves the count alone if the Edit form did. Deleting only
+  marks an entry; `init` removes it for good a day later.
 - **When to drink:** `#lib/cellar/ageing.ts`. `canAge` and `drinkBy` are null
   until somebody chooses; what is suggested is computed and never stored, so it
   can't overwrite a choice.

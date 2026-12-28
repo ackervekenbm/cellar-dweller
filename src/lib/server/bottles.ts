@@ -98,7 +98,10 @@ export function addBottle(db: Db, input: BottleInput): number {
   return Number(db.prepare(`INSERT INTO bottles (${COLUMNS.join(', ')}) VALUES (${values})`).run(toRow(input)).lastInsertRowid)
 }
 
-/** `seen` is the count the form opened with: left as it was, it does not undo a bottle that was drunk meanwhile. */
+/**
+ * `seen` is the count the form opened with: left as it was, it does not undo a bottle that was drunk meanwhile.
+ * shortcut: a number put back to `seen` after a save whose answer got lost is not stored, until somebody meets it.
+ */
 export function updateBottle(db: Db, id: number, input: BottleInput, seen?: number): void {
   const set = COLUMNS.filter((column) => column !== 'count' || input.count !== seen)
     .map((column) => `${column} = @${column}`)
