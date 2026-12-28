@@ -1,7 +1,7 @@
 // Copyright © 2026 Bram Van Den Ackerveken (https://github.com/ackervekenbm)
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
@@ -88,6 +88,22 @@ test('adding needs a valid form, and gives it back when it is not', async () => 
   expect(bottle).toMatchObject({ name: 'Midnight Mole', count: 2, hasPhoto: true })
   const response = await photo.GET(event({}, bottle.id))
   expect(response.headers.get('content-type')).toBe('image/jpeg')
+})
+
+test('a photo that cannot be stored: nothing is added, nothing is changed, and the form comes back', async () => {
+  rmSync(join(dir, 'photos'), { recursive: true, force: true })
+  writeFileSync(join(dir, 'photos'), 'in the way')
+  try {
+    const fields = { ...toValues(madeUp), name: 'No room', photo: new Blob([new Uint8Array([0xff, 0xd8, 0xff, 1])]) }
+    const refused = { status: 500, data: { values: { name: 'No room' }, errors: [expect.stringMatching(/photo could not be saved/)] } }
+    expect(await add.actions.default(event(fields))).toMatchObject(refused)
+    expect(listBottles(getDb(), today)).toEqual([])
+    const id = addBottle(getDb(), madeUp)
+    expect(await edit.actions.default(event(fields, id))).toMatchObject(refused)
+    expect(get(id)?.name).toBe('Old Grumbler')
+  } finally {
+    rmSync(join(dir, 'photos'))
+  }
 })
 
 test('a form that is sent again adds the bottle once', async () => {
