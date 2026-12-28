@@ -41,7 +41,7 @@
   <h1>What is it worth?</h1>
 
   {#if message}
-    <p class="notice alert" role="alert">{message}</p>
+    <p class="notice alert" role="alert" tabindex="-1" {@attach focusOn(form)}>{message}</p>
   {/if}
 
   <form
@@ -55,8 +55,8 @@
         busy = false
         // `enhance` itself would show the error page, and lose the words and what was found before.
         if (result.type === 'error') return void (failed = 'The search did not work. Check your connection and try again.')
-        if (result.type === 'success') results = result.data as NonNullable<typeof results>
         await update({ reset: false })
+        if (result.type === 'success') results = result.data as NonNullable<typeof results> // after `update`, which moves the focus
       }
     })}
   >
