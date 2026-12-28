@@ -9,6 +9,8 @@ test.each([
   ['12x bottles of West Vleteren 12 - Westie - WVL 12', 12],
   ['12 times Westvleteren 12 gold cap', 12],
   ['six pack Westvleteren 12', 6],
+  ['Westvleteren 12, 6-pack', 6],
+  ['Westvleteren 12 24-pack', 24],
   ['1x 3FONTEINEN Hommage 2019 25/02/2019', 1],
   ['3 x 75cl Cantillon Kriek', 3],
   ['Westvleteren 12 x6', 6],

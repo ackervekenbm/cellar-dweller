@@ -86,7 +86,7 @@
       <h2>{title}</h2>
       <p class="quiet">{hint}</p>
       <ul role="list">
-        {#each listings as { title, url, amount, currency, bottles, bids, source, kind }, i (i)}
+        {#each listings as { title, url, amount, currency, bottles, bids, source, kind }, i (`${i} ${url}`)}
           <li class="card">
             <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- another site -->
             <a class="alone" href={url} target="_blank" rel="noopener noreferrer">{title}</a>
