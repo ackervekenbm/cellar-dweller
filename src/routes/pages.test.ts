@@ -132,6 +132,7 @@ test('an entry with none left is found by a search, last, and counts for nothing
   const list = (query: string) => bottles.load(event({}, 0, query)) as { total: number; bottles: { name: string }[] }
   expect(list('').bottles.map((b) => b.name)).toEqual(['Old some'])
   expect(list('?q=old').bottles.map((b) => b.name)).toEqual(['Old some', 'Old none'])
+  expect(list('?q=old&sort=name').bottles.map((b) => b.name)).toEqual(['Old some', 'Old none'])
   expect(list('?q=old').total).toBe(3)
 })
 

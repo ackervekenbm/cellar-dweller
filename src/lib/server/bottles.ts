@@ -62,7 +62,7 @@ function toBottle(row: Row, today: string, from: number): Bottle {
   return { ...bottle, ages: ages(bottle), until, when: whenToDrink(until, today), special: (bottle.worth?.euros ?? 0) >= from }
 }
 
-/** What is in the cellar, first the one to drink first. Without a date comes last. With `gone`, entries with none left too, at the end. */
+/** What is in the cellar, first the one to drink first. Without a date comes last. With `gone`, entries with none left too. */
 export function listBottles(db: Db, today: string, gone = false): Bottle[] {
   const from = specialFrom(db)
   const rows = db.prepare<[number], Row>('SELECT * FROM bottles WHERE count >= ? AND deletedAt IS NULL ORDER BY name COLLATE NOCASE, id').all(gone ? 0 : 1)
@@ -70,7 +70,6 @@ export function listBottles(db: Db, today: string, gone = false): Bottle[] {
   return rows
     .map((row) => toBottle(row, today, from))
     .sort((a, b) => ((a.until ?? last) < (b.until ?? last) ? -1 : (a.until ?? last) > (b.until ?? last) ? 1 : 0))
-    .sort((a, b) => Number(!a.count) - Number(!b.count))
 }
 
 /** One entry, also when the last bottle is gone. */

@@ -20,8 +20,8 @@
           <a href={resolve('/bottles/[id]', { id: String(bottle.id) })}>{bottle.name}</a>
           {#if bottle.brewery}<span class="quiet">{bottle.brewery}</span>{/if}
           <span>{facts(bottle)}</span>
-          <span><span class={['tag', bottle.when]}>{advice(bottle)}</span></span>
-          {#if bottle.special}
+          {#if bottle.count}<span><span class={['tag', bottle.when]}>{advice(bottle)}</span></span>{/if}
+          {#if bottle.count && bottle.special}
             <span class="look"><strong>{euros(bottle.worth!.euros)}</strong>: worth a look before you open it</span>
           {/if}
         </div>
@@ -57,6 +57,9 @@
     border-top: 5px solid var(--wood-dark);
     background: var(--wood);
     text-align: right;
+  }
+  .none {
+    min-height: 3.9rem; /* as high as the plank with a button */
   }
   li > :global(form :focus-visible) {
     outline-color: #fff;

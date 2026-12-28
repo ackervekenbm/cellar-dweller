@@ -22,6 +22,7 @@ export const load: PageServerLoad = ({ url }) => {
   })
   if (sort === 'name') bottles.sort((a, b) => a.name.localeCompare(b.name))
   if (sort === 'value') bottles.sort((a, b) => (b.worth?.euros ?? -1) - (a.worth?.euros ?? -1))
+  bottles.sort((a, b) => Number(!a.count) - Number(!b.count)) // finished ones last
 
   const count = (list: typeof all) => list.reduce((sum, bottle) => sum + bottle.count, 0)
   const deleted = Number(url.searchParams.get('deleted'))
