@@ -4,6 +4,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { resolve } from '$app/paths'
+  import { FILLED, fillIn, type Facts } from '#lib/cellar/fill.ts'
   import FindBeer, { type Known } from '#lib/components/FindBeer.svelte'
   import PhotoInput from '#lib/components/PhotoInput.svelte'
   import SaveForm from '#lib/components/SaveForm.svelte'
@@ -29,17 +30,23 @@
     return () => clearTimeout(timer) // no suggestions for a form that is gone
   })
 
-  /** Fills in what is known, and leaves the rest as it is. */
-  function fill(beer: Known) {
+  // What each way of finding a beer filled in last: only that makes room for its next find.
+  const last: Partial<Record<'scan' | 'paste' | 'pick', Facts>> = {}
+  function fill(beer: Known, from: keyof typeof last) {
     const known = { ...beer, sizeCl: beer.sizeMl && beer.sizeMl / 10 }
-    for (const name of ['name', 'brewery', 'style', 'abv', 'sizeCl', 'barcode'] as const) {
-      if (known[name]) field(name).value = String(known[name])
+    const found: Facts = Object.fromEntries(FILLED.map((name) => [name, String(known[name] || '')]))
+    const now: Facts = Object.fromEntries(FILLED.map((name) => [name, field(name).value]))
+    if (from === 'pick') {
+      // Style and strength from the label or the barcode are better than these; from an earlier pick they are not.
+      for (const name of ['style', 'abv'] as const) if (now[name] && now[name] !== last.pick?.[name]) found[name] = ''
     }
+    for (const [name, value] of Object.entries(fillIn(now, found, last[from]))) field(name as keyof Facts).value = value
+    last[from] = found
     if (beer.name) {
       field('untappd').value = String(beer.untappd ?? '')
       if (!beer.untappd) suggest()
       else suggestions = []
-    }
+    } else if (!field('name').value) field('untappd').value = ''
   }
 
   let suggestions = $state.raw<Beer[]>([])
@@ -56,14 +63,10 @@
     const beers = response?.ok ? ((await response.json()) as Beer[]) : []
     if (mine === asked) suggestions = beers // or a slow answer would replace a newer one
   }
-  let picked: Beer | null = null
   function pick(beer: Beer) {
     asked++
     suggestions = []
-    // Style and strength from the label or the barcode are better than these; from an earlier pick they are not.
-    const keep = (name: 'style' | 'abv') => field(name).value && field(name).value !== String(picked?.[name] ?? '')
-    fill({ ...beer, ...(keep('style') && { style: '' }), ...(keep('abv') && { abv: null }) })
-    picked = beer
+    fill(beer, 'pick')
     field('name').focus()
   }
 </script>

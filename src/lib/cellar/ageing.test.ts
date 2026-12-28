@@ -19,6 +19,7 @@ test.each([
   ['tripel', 8, true],
   ['tripel', 7.9, false],
   ['Double India Pale Ale', 9, false],
+  ['NEIPA', 8.5, false],
   ['pilsner', 5, false],
   ['', null, false],
 ])('%s at %s%% keeps: %s', (style, abv, keeps) => {

@@ -20,7 +20,7 @@ export const load: PageServerLoad = ({ url }) => {
   const like = getBottle(getDb(), Number(url.searchParams.get('like')), localToday())
   return {
     key: crypto.randomUUID(),
-    values: toValues(like && { ...like, count: 1, bottledYear: null, bestBefore: null, drinkBy: null, paid: null }),
+    values: toValues(like && { ...like, count: 1, barcode: '', bottledYear: null, bestBefore: null, drinkBy: null, paid: null }),
   }
 }
 

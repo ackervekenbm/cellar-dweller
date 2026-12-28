@@ -8,7 +8,7 @@
 
   let { worth }: { worth: Worth } = $props()
 
-  const KINDS = { sold: 'Sold for', 'for sale': 'A collector asks', shop: 'In the shop for', own: '' }
+  const KINDS = { sold: 'Sold for', 'for sale': 'Asking price or bid so far:', shop: 'In the shop for', own: '' }
 </script>
 
 <p><strong class="amount">{euros(worth.euros)}</strong> a bottle</p>
