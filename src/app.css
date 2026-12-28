@@ -129,8 +129,7 @@ body {
 }
 
 h1,
-h2,
-h3 {
+h2 {
   margin: 0 0 0.5rem;
   font-family: var(--slab);
   line-height: 1.2;
@@ -140,9 +139,6 @@ h1 {
 }
 h2 {
   font-size: 1.35rem;
-}
-h3 {
-  font-size: 1.15rem;
 }
 /* A title with a button beside it */
 .head {
@@ -190,9 +186,6 @@ dt {
 dd {
   margin: 0 0 0.75rem;
 }
-dd ul {
-  margin: 0;
-}
 dl > dd:last-child {
   margin-bottom: 0;
 }
@@ -206,8 +199,7 @@ dl > dd:last-child {
   margin: 0;
   font-weight: 600;
 }
-.facts :is(dt, dd)::first-letter,
-.log :is(dt, dd)::first-letter {
+.facts :is(dt, dd)::first-letter {
   text-transform: uppercase;
 }
 
@@ -245,9 +237,6 @@ dl > dd:last-child {
   background: var(--alert);
   color: var(--ink);
 }
-ul.notice {
-  padding-left: 2.25rem;
-}
 .notice a {
   color: inherit;
 }
@@ -257,9 +246,6 @@ ul.notice {
 /* These outlines lie outside, on the notice around them. */
 .notice :is(button, input, .notice):focus-visible {
   outline-color: var(--on-amber);
-}
-.lines {
-  white-space: pre-line;
 }
 .quiet {
   color: var(--quiet);
@@ -317,12 +303,6 @@ label {
   gap: 0.35rem;
   font-weight: 600;
 }
-label:has([type='checkbox']) {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-height: 2.75rem;
-}
 form p {
   color: var(--quiet);
   font-size: 0.95rem;
@@ -353,14 +333,6 @@ textarea {
 ::placeholder {
   color: var(--quiet);
   opacity: 1;
-}
-[type='checkbox'] {
-  flex: none;
-  width: 1.6rem;
-  min-height: 0;
-  height: 1.6rem;
-  margin: 0;
-  accent-color: var(--leaf);
 }
 [type='file'] {
   padding: 0.4rem;

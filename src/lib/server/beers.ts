@@ -1,7 +1,7 @@
 // Copyright © 2026 Bram Van Den Ackerveken (https://github.com/ackervekenbm)
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import raw from './beers.json?raw' // as text: TypeScript would take minutes over the type of 21,000 rows
+import raw from './beers.json?raw' // as text: TypeScript would take minutes over the type of so many rows
 
 export interface Beer {
   name: string

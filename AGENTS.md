@@ -62,7 +62,7 @@ npm run build && npm test   # typecheck, lint, app build, then vitest
   A page that is not recognised must fail and be named, never read as "nothing
   found". The app never averages: a person picks the listing. These sites have no
   official API, so store only the price, source, link and date.
-- Every request to another site goes through `get` in `#lib/server/web.ts`: a
+- Every request to another site, but the Telegram message, goes through `get` in `#lib/server/web.ts`: a
   timeout, and a user agent that says nothing about who runs the app.
 - **Pasted AI answers:** `#lib/cellar/paste.ts` reads them in the browser and only
   fills the form. The app never calls an AI.
