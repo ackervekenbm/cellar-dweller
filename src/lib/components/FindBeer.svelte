@@ -11,7 +11,7 @@
     sizeMl?: number | null
     barcode?: string
   }
-  let { name, onfound }: { name: () => string; onfound: (beer: Known) => void } = $props()
+  let { name, onfound }: { name: () => string; onfound: (beer: Known, from: 'scan' | 'paste') => void } = $props()
 
   let busy = $state(false)
   let message = $state('')
@@ -46,7 +46,7 @@
     const response = await fetch(`${resolve('/lookup/barcode')}?code=${encodeURIComponent(code)}`)
     if (!response.ok) throw new Error(String(response.status))
     const answer = await response.json()
-    onfound({ ...answer.found, name: answer.found?.name ?? '', barcode: code })
+    onfound({ ...answer.found, name: answer.found?.name ?? '', barcode: code }, 'scan')
     own = answer.own ?? null
     const silent = answer.failed.length ? ` (${answer.failed.join(' and ')} did not answer)` : ''
     message = answer.found
@@ -62,7 +62,7 @@
   function use() {
     const beer = readAnswer(reply)
     pasted = beer ? `Filled in ${beer.name}. Check it below.` : "Couldn't find the answer in this text. Copy the AI's whole reply."
-    if (beer) onfound(beer)
+    if (beer) onfound(beer, 'paste')
   }
 </script>
 

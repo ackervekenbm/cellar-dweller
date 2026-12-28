@@ -4,7 +4,7 @@
 import { addDays, addYears } from './dates.ts'
 
 const KEEPS = /lambie?[ck]|gu?eu[sz]e|kriek|quadrupel|quad\b|barley ?wine|gerstewijn|imperial stout|old ale/i
-const FADES = /\bipa\b|india pale ale|low.alcohol|non.alcoholic|smoothie|milkshake/i
+const FADES = /ipa\b|india pale ale|low.alcohol|non.alcoholic|smoothie|milkshake/i
 const STRONG = 8 // % alcohol
 const EXTRA_YEARS = 3
 export const SOON_DAYS = 60
