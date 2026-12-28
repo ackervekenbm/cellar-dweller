@@ -31,6 +31,7 @@
     list-style: none;
   }
   li {
+    position: relative;
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -43,6 +44,12 @@
   a {
     color: inherit;
     font: 700 1.15rem/1.3 var(--slab);
+  }
+  /* The whole row opens the bottle, not only the name. */
+  a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
   }
   .note {
     font-style: italic;
