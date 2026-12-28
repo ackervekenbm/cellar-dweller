@@ -18,6 +18,7 @@
   // Kept while another form on the page is answered.
   let results = $state.raw<{ listings: Listing[]; failed: string[]; query: string } | null>(null)
   let shown = $derived(form && 'listings' in form ? (form as NonNullable<typeof results>) : results)
+  // Gone once a new search or save starts.
   let message = $derived(form && 'message' in form ? form.message : undefined)
   let links = $derived(elsewhere(data.bottle))
 
@@ -35,7 +36,7 @@
   <title>Price of {data.bottle.name} · Cellar Dweller</title>
 </svelte:head>
 
-<div class="narrow">
+<div class="narrow" onsubmit={() => (message = undefined)}>
   <p><a class="alone" href={resolve('/bottles/[id]', { id: String(data.bottle.id) })}>Back to {data.bottle.name}</a></p>
   <h1>What is it worth?</h1>
 

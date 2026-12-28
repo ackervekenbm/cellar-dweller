@@ -56,7 +56,7 @@ test('drinking, rating and undoing from the home page', async () => {
   const id = addBottle(getDb(), madeUp)
   const first = await home.actions.drink(event({ id: String(id), seen: '3' }))
   expect(first).toMatchObject({ message: 'Cheers! Old Grumbler: 2 left.', drunk: expect.any(Number) })
-  expect(await home.actions.drink(event({ id: String(id), seen: '3' }))).toMatchObject({ message: expect.stringMatching(/out of date/) })
+  expect(await home.actions.drink(event({ id: String(id), seen: '3' }))).toMatchObject({ message: expect.stringMatching(/out of date.*2 left.*don't tap again/) })
   const drunk = String((first as { drunk: number }).drunk)
   expect(await home.actions.rate(event({ drunk, rating: '9', note: '' }))).toMatchObject({ status: 400 })
   expect(await home.actions.rate(event({ drunk, rating: '4', note: 'Good' }))).toMatchObject({ message: expect.stringMatching(/^Saved/) })

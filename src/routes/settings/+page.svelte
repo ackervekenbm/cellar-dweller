@@ -5,11 +5,13 @@
   import { afterNavigate } from '$app/navigation'
   import { resolve } from '$app/paths'
   import SaveForm from '#lib/components/SaveForm.svelte'
+  import { focusOn } from '#lib/focusOn.ts'
   import StylePicker from '#lib/components/StylePicker.svelte'
   import type { PageProps } from './$types'
 
   let { data, form }: PageProps = $props()
 
+  let message = $derived(form?.message ?? '') // gone once a new save starts
   let github = $derived(`https://github.com/${data.build.repo}`)
 
   // Back to the page you came from; Drink next when this one was opened directly.
@@ -43,7 +45,7 @@
 
   <StylePicker chosen={data.style} />
 
-  <SaveForm class="card" action="?/special">
+  <SaveForm class="card" action="?/special" onsubmit={() => (message = '')}>
     <h2>Special bottles</h2>
     <p>
       <label>
@@ -53,7 +55,7 @@
     </p>
     <div class="row">
       <button>Save</button>
-      <span role="status">{form?.message ?? ''}</span>
+      <div role="status">{#if message}<span tabindex="-1" {@attach focusOn(form)}>{message}</span>{/if}</div>
     </div>
   </SaveForm>
 

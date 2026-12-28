@@ -43,7 +43,7 @@
     margin: 1rem 0 0; /* a tag: readable on the wooden shelf and on a notice too */
   }
   .notice {
-    margin-top: 1rem;
+    margin: 1rem 0 0;
     text-align: left;
     font-size: 1.0625rem; /* not the size of a hint */
   }
