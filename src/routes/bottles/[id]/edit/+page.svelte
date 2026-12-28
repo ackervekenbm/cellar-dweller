@@ -16,5 +16,5 @@
 <div class="narrow">
   <p><a class="alone" href={resolve('/bottles/[id]', { id: String(data.id) })}>Back without saving</a></p>
   <h1>Edit {data.name}</h1>
-  <BottleForm values={form?.values ?? data.values} errors={form?.errors} button="Save" />
+  <BottleForm values={form?.values ?? data.values} errors={form?.errors} button="Save" seen={form?.seen ?? data.values.count} />
 </div>

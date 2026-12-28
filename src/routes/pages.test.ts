@@ -152,6 +152,17 @@ test('an entry with none left is found by a search, last, and counts for nothing
   expect(list('?q=old').total).toBe(3)
 })
 
+test('saving an open edit page does not bring back a bottle that was drunk meanwhile', async () => {
+  const id = addBottle(getDb(), madeUp) // 3 bottles
+  const save = (more: Record<string, string>) => run(() => edit.actions.default(event({ ...toValues(madeUp), seen: '3', ...more }, id)))
+  await one.actions.drink(event({ id: String(id), seen: '3' }))
+  await save({ place: 'Rack Z' })
+  expect(get(id)).toMatchObject({ count: 2, place: 'Rack Z' })
+  await save({ count: '5' }) // chosen by the user
+  expect(get(id)?.count).toBe(5)
+  expect(await save({ count: '-1' })).toMatchObject({ data: { seen: '3' } })
+})
+
 test('deleting can be undone from the page after it', async () => {
   const id = addBottle(getDb(), madeUp)
   expect(await run(() => one.actions.delete(event({}, id)))).toMatchObject({ status: 303, location: `/bottles?deleted=${id}` })

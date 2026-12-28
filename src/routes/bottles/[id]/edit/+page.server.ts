@@ -22,12 +22,13 @@ export const actions = {
     const { id } = find(params.id)
     const form = await request.formData()
     const values = readValues(form)
+    const seen = String(form.get('seen') ?? '')
     const result = parseBottle(values)
     const { photo, error } = await chosenPhoto(form)
-    if (!result.bottle || error) return fail(400, { values, errors: [...(result.errors ?? []), ...(error ? [error] : [])] })
+    if (!result.bottle || error) return fail(400, { values, errors: [...(result.errors ?? []), ...(error ? [error] : [])], seen })
     const db = getDb()
-    if (photo && !(await trySavePhoto(db, id, photo))) return fail(500, { values, errors: [PHOTO_NOT_SAVED] })
-    updateBottle(db, id, result.bottle)
+    if (photo && !(await trySavePhoto(db, id, photo))) return fail(500, { values, errors: [PHOTO_NOT_SAVED], seen })
+    updateBottle(db, id, result.bottle, seen ? Number(seen) : undefined)
     redirect(303, resolve('/bottles/[id]', { id: String(id) }))
   },
 } satisfies Actions
