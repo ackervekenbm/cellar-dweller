@@ -29,8 +29,8 @@ curl -o .env https://raw.githubusercontent.com/ackervekenbm/cellar-dweller/main/
 ```
 
 Open `.env` and set `ORIGIN` to [the address you will use](README.md#set-origin),
-and `TZ`. The keys are optional: see the README for
-[Pl@ntNet and Telegram](../../README.md#features-in-detail).
+and `TZ`. The Telegram settings are optional: see
+[the monthly message](../../README.md#features-in-detail) in the README.
 
 ```bash
 docker compose up -d

@@ -15,12 +15,14 @@ export const load: PageServerLoad = ({ url }) => {
   const query = url.searchParams.get('q') ?? ''
   const sort = url.searchParams.get('sort') ?? 'date'
   const words = plain(query).split(' ')
-  const bottles = all.filter(({ name, brewery, style, place, bottledYear }) => {
+  // A search also finds what is finished, or an entry with none left could never be found again.
+  const bottles = (query.trim() ? listBottles(db, localToday(), true) : all).filter(({ name, brewery, style, place, bottledYear }) => {
     const text = plain([name, brewery, style, place, bottledYear ?? ''].join(' '))
     return words.every((word) => text.includes(word))
   })
   if (sort === 'name') bottles.sort((a, b) => a.name.localeCompare(b.name))
   if (sort === 'value') bottles.sort((a, b) => (b.worth?.euros ?? -1) - (a.worth?.euros ?? -1))
+  bottles.sort((a, b) => Number(!a.count) - Number(!b.count)) // finished ones last
 
   const count = (list: typeof all) => list.reduce((sum, bottle) => sum + bottle.count, 0)
   const deleted = Number(url.searchParams.get('deleted'))
@@ -39,7 +41,7 @@ export const load: PageServerLoad = ({ url }) => {
 export const actions = {
   ...drinkActions,
   restore: async ({ request }) => {
-    restoreBottle(getDb(), Number((await request.formData()).get('id')))
-    return { message: 'It is back.' }
+    const back = restoreBottle(getDb(), Number((await request.formData()).get('id')))
+    return { message: back ? 'It is back.' : 'It was already removed for good.' }
   },
 } satisfies Actions

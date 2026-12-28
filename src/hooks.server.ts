@@ -11,8 +11,8 @@ import { styleOf } from '#lib/styles.ts'
 
 export const init: ServerInit = () => {
   const db = getDb()
+  const stopDigest = startDigest(db) // first: it explains a wrong TZ
   purgeDeleted(db, localToday())
-  const stopDigest = startDigest(db)
   // adapter-node emits this on SIGTERM and SIGINT; closing folds the WAL back into the database file.
   process.on('sveltekit:shutdown', () => void stopDigest().then(() => db.close()))
 }

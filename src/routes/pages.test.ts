@@ -1,7 +1,7 @@
 // Copyright © 2026 Bram Van Den Ackerveken (https://github.com/ackervekenbm)
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
@@ -90,6 +90,22 @@ test('adding needs a valid form, and gives it back when it is not', async () => 
   expect(response.headers.get('content-type')).toBe('image/jpeg')
 })
 
+test('a photo that cannot be stored: nothing is added, nothing is changed, and the form comes back', async () => {
+  rmSync(join(dir, 'photos'), { recursive: true, force: true })
+  writeFileSync(join(dir, 'photos'), 'in the way')
+  try {
+    const fields = { ...toValues(madeUp), name: 'No room', photo: new Blob([new Uint8Array([0xff, 0xd8, 0xff, 1])]) }
+    const refused = { status: 500, data: { values: { name: 'No room' }, errors: [expect.stringMatching(/photo could not be saved/)] } }
+    expect(await add.actions.default(event(fields))).toMatchObject(refused)
+    expect(listBottles(getDb(), today)).toEqual([])
+    const id = addBottle(getDb(), madeUp)
+    expect(await edit.actions.default(event(fields, id))).toMatchObject(refused)
+    expect(get(id)?.name).toBe('Old Grumbler')
+  } finally {
+    rmSync(join(dir, 'photos'))
+  }
+})
+
 test('a form that is sent again adds the bottle once', async () => {
   const send = async (more: Record<string, string | Blob>) =>
     ((await run(() => add.actions.default(event({ ...toValues(null), name: 'Twin', ...more })))) as { location: string }).location
@@ -126,11 +142,22 @@ test('editing saves; a bottle that is not there is a 404', async () => {
   for (const page of [one, edit, price]) expect(await run(() => page.load(event({}, 999)))).toMatchObject({ status: 404 })
 })
 
+test('an entry with none left is found by a search, last, and counts for nothing', () => {
+  addBottle(getDb(), { ...madeUp, name: 'Old none', count: 0, bestBefore: '2020-01-01' })
+  addBottle(getDb(), { ...madeUp, name: 'Old some' })
+  const list = (query: string) => bottles.load(event({}, 0, query)) as { total: number; bottles: { name: string }[] }
+  expect(list('').bottles.map((b) => b.name)).toEqual(['Old some'])
+  expect(list('?q=old').bottles.map((b) => b.name)).toEqual(['Old some', 'Old none'])
+  expect(list('?q=old&sort=name').bottles.map((b) => b.name)).toEqual(['Old some', 'Old none'])
+  expect(list('?q=old').total).toBe(3)
+})
+
 test('deleting can be undone from the page after it', async () => {
   const id = addBottle(getDb(), madeUp)
   expect(await run(() => one.actions.delete(event({}, id)))).toMatchObject({ status: 303, location: `/bottles?deleted=${id}` })
   expect(bottles.load(event({}, 0, `?deleted=${id}`))).toMatchObject({ deleted: { id, name: 'Old Grumbler' }, total: 0 })
-  await bottles.actions.restore(event({ id: String(id) }))
+  expect(await bottles.actions.restore(event({ id: String(id) }))).toEqual({ message: 'It is back.' })
+  expect(await bottles.actions.restore(event({ id: '999' }))).toEqual({ message: 'It was already removed for good.' })
   expect(bottles.load(event({}, 0, `?deleted=${id}`))).toMatchObject({ deleted: null, total: 3 })
 })
 

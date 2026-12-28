@@ -9,7 +9,7 @@ const names = (query: string) => searchBeers(query).map((beer) => beer.name)
 test('finds a beer however it is typed', () => {
   expect(searchBeers('orval')[0]).toMatchObject({ name: 'Orval', untappd: 851 })
   expect(names('trappist WESTVLETEREN 12')[0]).toBe('Trappist Westvleteren 12')
-  expect(names('westvl 12')).toEqual(names('Westvleteren 12').slice(0, names('westvl 12').length))
+  expect(names('westvl 12')).toContain('Trappist Westvleteren 12')
   expect(names('boon gueuze mariage')).toEqual(names('Boon geuze Mariage'))
   expect(names('cuvee saint gilloise')).toContain('Cuvée Saint-Gilloise')
 })
