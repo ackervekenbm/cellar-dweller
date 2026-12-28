@@ -16,6 +16,8 @@ test.each([
   ['quadrupel', 10, true],
   ['barley wine', 7, true],
   ['Imperial stout', null, true],
+  ['Stout - Imperial / Double', null, true],
+  ['Imperial Milk Stout', null, true],
   ['tripel', 8, true],
   ['tripel', 7.9, false],
   ['Double India Pale Ale', 9, false],
