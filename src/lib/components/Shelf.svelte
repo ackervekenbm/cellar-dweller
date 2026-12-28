@@ -26,7 +26,7 @@
           {/if}
         </div>
       </div>
-      <DrinkButton {bottle} />
+      {#if bottle.count}<DrinkButton {bottle} />{:else}<div class="none"></div>{/if}
     </li>
   {/each}
 </ul>
@@ -50,7 +50,8 @@
     background: var(--card);
     box-shadow: 0 3px 6px var(--shadow);
   }
-  li > :global(form) {
+  li > :global(form),
+  .none {
     margin: 0 -0.9rem;
     padding: 0.3rem 0.5rem;
     border-top: 5px solid var(--wood-dark);

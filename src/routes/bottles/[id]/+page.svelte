@@ -98,7 +98,8 @@
   <div class="delete">
     <SaveForm action="?/delete">
       <button class="danger">Delete this entry</button>
-      <p>For a mistake. Did you drink it? Then use Drank one.</p>
+      <p>For a mistake. Did you drink it? Then use Drank one.
+        {#if data.drunk.length}This also removes what you drank of it, with your ratings and notes.{/if}</p>
     </SaveForm>
   </div>
 </div>

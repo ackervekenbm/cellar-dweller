@@ -15,8 +15,8 @@ if (!dir) {
 }
 const db = openDb(dir)
 const today = localToday()
-// Never mix demo bottles into someone's own.
-if (listBottles(db, today).length) {
+// Never mix demo bottles into someone's own, also not when all of those were drunk or deleted.
+if (db.prepare('SELECT 1 FROM bottles').get()) {
   console.error(`Refusing to seed: ${dir} already has bottles.`)
   process.exit(1)
 }
