@@ -75,7 +75,10 @@ npm run build && npm test   # typecheck, lint, app build, then vitest
   text, no parse mode. The address holds the token: log only the status number
   and Telegram's `description`.
 - Forms work without JavaScript (finding a beer is the exception);
-  `{@attach enhance()}` comes on top. Only a
+  `SaveForm.svelte` puts `enhance` on top: a second tap is ignored while the
+  first is saved, and a failed save keeps the page and what was typed. Its answer
+  can get lost after the server saved, so sending a form again must be safe
+  (`seen` for a drink, `key` for a new bottle). Only a
   success reloads the page's data, so an out of date tap is not a `fail`.
 - After a form with `enhance` is answered or refused, `focusOn` from
   `#lib/focusOn.ts` puts the focus on the message. `role="status"` wrappers are

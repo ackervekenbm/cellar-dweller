@@ -8,6 +8,7 @@
   import Drank from '#lib/components/Drank.svelte'
   import DrinkButton from '#lib/components/DrinkButton.svelte'
   import DrunkList from '#lib/components/DrunkList.svelte'
+  import SaveForm from '#lib/components/SaveForm.svelte'
   import Worth from '#lib/components/Worth.svelte'
   import { elsewhere } from '#lib/links.ts'
   import { advice, euros, facts } from '#lib/show.ts'
@@ -94,10 +95,12 @@
     <DrunkList drunk={data.drunk} />
   {/if}
 
-  <form method="POST" action="?/delete">
-    <button class="danger">Delete this entry</button>
-    <p>For a mistake. Did you drink it? Then use Drank one.</p>
-  </form>
+  <div class="delete">
+    <SaveForm action="?/delete">
+      <button class="danger">Delete this entry</button>
+      <p>For a mistake. Did you drink it? Then use Drank one.</p>
+    </SaveForm>
+  </div>
 </div>
 
 <style>
@@ -130,7 +133,7 @@
     gap: 0 1.5rem;
     margin: 0;
   }
-  form {
+  .delete {
     margin-top: 1.5rem;
   }
 </style>

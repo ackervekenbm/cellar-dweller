@@ -14,5 +14,5 @@
 
 <div class="narrow">
   <h1>Add a bottle</h1>
-  <BottleForm values={form?.values ?? data.values} errors={form?.errors} button="Put it in the cellar" adding />
+  <BottleForm values={form?.values ?? data.values} errors={form?.errors} button="Put it in the cellar" adding sendKey={form?.key ?? data.key} />
 </div>

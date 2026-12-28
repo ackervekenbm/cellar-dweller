@@ -2,7 +2,7 @@
      SPDX-License-Identifier: AGPL-3.0-or-later -->
 
 <script lang="ts">
-  import { enhance } from '$app/forms'
+  import SaveForm from '#lib/components/SaveForm.svelte'
   import { focusOn } from '#lib/focusOn.ts'
   import type { DrinkResult } from '#lib/server/drinkForm.ts'
 
@@ -14,7 +14,7 @@
     <div class="notice" tabindex="-1" {@attach focusOn(result)}>
       <p><strong>{result.message}</strong></p>
       {#if result.drunk}
-        <form method="POST" action="?/rate" {@attach enhance()}>
+        <SaveForm action="?/rate">
           <input type="hidden" name="drunk" value={result.drunk} />
           <fieldset>
             <legend>How was it? If you like</legend>
@@ -27,17 +27,15 @@
             <button class="main">Save</button>
             <button formaction="?/undo">Undo, put it back</button>
           </div>
-        </form>
+        </SaveForm>
       {/if}
     </div>
   {/if}
 </div>
 
 <style>
-  form p {
-    color: inherit;
-  }
-  form label {
+  p,
+  label {
     color: inherit;
   }
   fieldset {
