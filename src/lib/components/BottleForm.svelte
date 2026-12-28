@@ -18,8 +18,9 @@
     button: string
     adding?: boolean
     sendKey?: string // the same when the add form is sent again
+    seen?: string // the count the edit form opened with
   }
-  let { values, errors, button, adding = false, sendKey }: Props = $props()
+  let { values, errors, button, adding = false, sendKey, seen }: Props = $props()
 
   let form = $state<HTMLFormElement>()
   const field = (name: keyof BottleValues) => form!.elements.namedItem(name) as HTMLInputElement
@@ -100,6 +101,7 @@
   {#if sendKey}
     <input type="hidden" name="key" value={sendKey} />
   {/if}
+  {#if seen !== undefined}<input type="hidden" name="seen" value={seen} />{/if}
   <input type="hidden" name="untappd" value={values.untappd} />
   <p>
     <label>
